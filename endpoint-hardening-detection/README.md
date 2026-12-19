@@ -12,7 +12,7 @@ Good detection is not just writing a rule — it is knowing whether the telemetr
 
 **SBOM-to-KEV pipeline.** Generated a CycloneDX SBOM for an Ubuntu 22.04 image with Syft, scanned it with Grype, and cross-referenced the findings against the CISA KEV catalogue. No KEV matches among 80 unique CVEs — which demonstrates the pipeline can quickly rule known-exploited risk in or out. The write-up also shows where the pipeline cannot reach — a vendor-managed Windows SCADA application has no image to pull and cannot be scanned live without risking availability.
 
-**Sigma detection rules.** Analysed and extended a Sigma rule for the Industroyer2 scheduled task (Windows Event 4698, ATT&CK T1053.005), broadening it to task changes (4702) with an allowlist scoped to SCADA and EMS hosts, and authored a second rule for MFA push fatigue against identity sign-in logs. Rules are in [detection/](./detection).
+**Sigma detection rules.** Analysed and extended a Sigma rule for the Industroyer2 scheduled task (Windows Event 4698, ATT&CK T1053.005), broadening it to task changes (4702) with an allowlist scoped to SCADA and EMS hosts, and authored a second rule for MFA push fatigue against identity sign-in logs. Rules are in [detection/](./detection) — see [industroyer2_scheduled_task.yml](./detection/industroyer2_scheduled_task.yml).
 
 **Detection capability assessment.** Checked whether each rule would alert in a realistic environment — and both would not, for concrete reasons. The EMS Windows Security log is not ingested (EDR telemetry is not the Security log, and the required audit policy is off), and the identity provider's sign-in logs with the field the MFA rule reads are not collected.
 

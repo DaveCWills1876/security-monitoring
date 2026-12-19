@@ -1,0 +1,43 @@
+# Sigma rule — scheduled task created or modified on an OT/SCADA host.
+# Representative of the rule authored and extended in this lab. Tune the host
+# scope, allowlist, and SIDs to your environment before use.
+#
+# Prerequisite: the host's Windows Security log must be ingested, and the
+# "Audit Other Object Access Events" policy enabled, or Events 4698/4702 are
+# never generated and this rule cannot fire.
+
+title: Scheduled Task Created or Modified on OT/SCADA Host (Industroyer2-style)
+id: 7f3c1e2a-0b9d-4a6e-9c21-2b7a5e8d4f10
+status: experimental
+description: >
+  Detects creation (4698) or modification (4702) of a Windows scheduled task on
+  SCADA/EMS hosts, a persistence and execution technique used by Industroyer2.
+  Scoped to OT hosts where new scheduled tasks are not expected, with an allowlist
+  for known-good built-in jobs.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: David Williams
+date: 2026/12/19
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4698   # scheduled task created
+      - 4702   # scheduled task updated
+  host_scope:
+    Computer|startswith:
+      - 'SCADA-'
+      - 'EMS-'
+  allowlist:
+    TaskName|startswith:
+      - '\Microsoft\Windows\'   # known-good built-in jobs
+  condition: selection and host_scope and not allowlist
+falsepositives:
+  - Legitimate administrative task creation during an approved maintenance window.
+level: high
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
