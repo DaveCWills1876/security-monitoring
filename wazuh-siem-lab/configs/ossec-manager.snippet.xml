@@ -1,0 +1,38 @@
+<!--
+  Sanitized excerpt from the Wazuh manager configuration (ossec.conf).
+  This is an illustrative snippet, not the full file. Secrets and host-specific
+  values are omitted. Do not commit the real ossec.conf (see .gitignore).
+-->
+
+<!--
+  Alert level threshold.
+  Wazuh only writes an alert when a rule fires at or above this level.
+  Default is 3, so rules at levels 0-2 (for example baseline Sysmon events)
+  are processed but do not raise an alert.
+  Ref: https://documentation.wazuh.com/current/user-manual/manager/alert-threshold.html
+-->
+<alerts>
+  <log_alert_level>3</log_alert_level>
+</alerts>
+
+<!--
+  Event archiving.
+  logall / logall_json default to "no". Enable them only when you need to
+  retain non-alert events for hunting. Indexing the archives also requires
+  the Filebeat archives module to be turned on.
+  Ref: https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/global.html
+-->
+<global>
+  <logall>no</logall>
+  <logall_json>no</logall_json>
+</global>
+
+<!--
+  VirusTotal integration (key redacted).
+  Enriches FIM events by looking up file hashes against VirusTotal.
+-->
+<integration>
+  <name>virustotal</name>
+  <api_key><YOUR_API_KEY></api_key>
+  <group>syscheck</group>
+</integration>

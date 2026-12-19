@@ -1,0 +1,36 @@
+# Secrets and credentials
+*.key
+client.keys
+*.pem
+*.p12
+.env
+.env.*
+secrets.*
+*credentials*
+*api*key*
+
+# Raw and full logs (keep only sanitized excerpts)
+*.log
+archives.json
+archives.log
+alerts.json
+alerts.log
+ossec.conf
+agent.conf
+
+# Packet captures
+*.pcap
+*.pcapng
+
+# Virtual machine images and disks
+*.vmdk
+*.vmx
+*.ova
+*.ovf
+*.vdi
+*.qcow2
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*~
